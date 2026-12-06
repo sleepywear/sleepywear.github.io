@@ -1,0 +1,68 @@
+---
+title: 'User guide'
+description: 'How sleepywear is laid out: four tabs, one status line, and a sync that runs when you open the app.'
+keywords: ['tabs', 'sync status', 'pull to sync', 'overview']
+---
+
+# User guide
+
+sleepywear has four tabs along the bottom, and Settings behind the gear on the Ring tab.
+
+| Tab                          | What it shows                                                                                                                                                   |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Sleep](/guide/sleep/)       | A night at a time: time asleep, stages, vitals through the night, movement; or a week or month of nights.                                                       |
+| [Heart](/guide/heart/)       | The latest heart rate, each hour's range, the last day's vitals, the pulse waveform, and nightly resting heart rate and HRV.                                    |
+| [Activity](/guide/activity/) | Steps, active and total energy, intensity through the day, and steps for the week.                                                                              |
+| [Ring](/guide/ring/)         | The ring, Sync now, its battery, the measurements it runs, what is stored on the iPhone, and the raw data browser. [Settings](/guide/settings/) open from here. |
+
+<div className="media-grid three">
+  <PhoneFrame
+    src="/media/ios-sleep"
+    alt="Sleep tab: Night, Week and Month, last night's time asleep and score, and the sleep stages"
+    caption="Sleep"
+  />
+  <PhoneFrame
+    src="/media/ios-heart"
+    alt="Heart tab: latest heart rate, last hour's range, and heart rate for each hour of the last 24"
+    caption="Heart"
+  />
+  <PhoneFrame
+    src="/media/ios-ring"
+    alt="Ring tab: the ring, Sync now and the battery"
+    caption="Ring"
+  />
+</div>
+
+## The status line
+
+Under each data tab's title is one line saying how fresh the data is:
+
+- **SYNCED 13:15 · RING 74%** when it's idle: when the ring was last read, and its battery.
+- The current step while a sync runs (looking for the ring, authenticating, then events synced and bytes left), with a progress bar once the size is known.
+- **SYNC FAILED** and the reason, with a **Retry** button, when the last attempt failed.
+
+Tap the line to go to the [Ring tab](/guide/ring/).
+
+## Syncing
+
+You rarely need to sync by hand:
+
+- **On open.** Bringing sleepywear to the foreground reads the ring, unless it was read in the last ten minutes.
+- **Pull to sync.** Pull down on any data tab.
+- **Sync now** on the Ring tab.
+- **In the background**, if you switch it on in [Settings](/guide/settings/#sync). It's off by default because every sync costs battery.
+
+[Pairing and sync](/guide/pairing/#syncing) has the details.
+
+## Data that isn't there
+
+sleepywear never fills a gap with a guess presented as a reading. Charts hatch the stretches where the ring sent nothing, tiles show a dash, and a card explains why a section is empty (no nights yet, a measurement switched off on the ring). Where sleepywear does estimate something the ring didn't provide, such as stages for an unstaged night or breathing from the heartbeat, it says so on screen and in the [exports](/guide/your-data/).
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `Sleepywear/Views/RingScreen.swift` (`MainTabs`),
+  `Sleepywear/Views/DataScreen.swift`.
+</div>

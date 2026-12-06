@@ -1,0 +1,129 @@
+---
+title: 'Export file formats'
+description: 'Every column of the files folder (sleepywear.sqlite, nights.csv, night_vitals.csv, daily_activity.csv), the database tables, and the research CSV export.'
+keywords:
+  [
+    'export',
+    'csv',
+    'sqlite',
+    'schema',
+    'nights.csv',
+    'night_vitals.csv',
+    'daily_activity.csv',
+    'research export',
+    'rr_intervals',
+    'icloud drive',
+  ]
+---
+
+# Export file formats
+
+sleepywear writes your data out three ways. All are plain files you can open anywhere.
+
+| Export                                         | How                                                             | Contents                                                                                  |
+| ---------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [Files folder](/guide/your-data/#files-folder) | **Keep a files folder** in Settings; rewritten after every sync | `sleepywear.sqlite`, `nights.csv`, `night_vitals.csv`, `daily_activity.csv`, `README.txt` |
+| [Database](/guide/ring/#raw-data)              | Ring › Raw data › **Database**, through the share sheet         | `sleepywear-YYYY-MM-DD.sqlite`                                                            |
+| [Research CSVs](/guide/ring/#raw-data)         | Ring › Raw data › **CSVs**, through the share sheet             | A ZIP of raw per-beat and per-window CSVs for the last 7 days                             |
+
+## Files folder
+
+In iCloud Drive at **sleepywear** (on a Mac, `~/Library/Mobile Documents/iCloud~com~jonathanng~sleepywear/Documents`), or **On My iPhone › sleepywear** when iCloud Drive is off. One file per kind covering all your history, each replaced in place after every sync, so a path you copy once keeps working. The write is coordinated so iCloud Drive never uploads a half-written file.
+
+Conventions for the CSVs:
+
+- Times are local, ISO 8601 with the UTC offset, for example `2026-12-05T22:53:10-08:00`.
+- A blank cell means not recorded.
+- Nights are newest last, one per main sleep. `wake_date` is the local date you woke up (`yyyy-MM-dd`) and joins the night files together.
+
+### `nights.csv`
+
+One row per night.
+
+| Column              | Unit        | Notes                                                                              |
+| ------------------- | ----------- | ---------------------------------------------------------------------------------- |
+| `wake_date`         | date        | The date you woke.                                                                 |
+| `bed_start`         | time        | Into bed.                                                                          |
+| `bed_end`           | time        | Out of bed.                                                                        |
+| `in_bed_min`        | minutes     |                                                                                    |
+| `asleep_min`        | minutes     | From the ring's stages, or from the estimate when the ring didn't stage the night. |
+| `efficiency_pct`    | %           | Share of time in bed asleep.                                                       |
+| `stages_from`       | text        | `ring`, `rules estimate`, or blank when there are no stages at all.                |
+| `deep_min`          | minutes     |                                                                                    |
+| `light_min`         | minutes     |                                                                                    |
+| `rem_min`           | minutes     |                                                                                    |
+| `awake_min`         | minutes     |                                                                                    |
+| `resting_hr_bpm`    | bpm         | Lowest ten minutes in a row.                                                       |
+| `hrv_ms`            | ms          | Night average of RMSSD.                                                            |
+| `breathing_per_min` | breaths/min | One decimal.                                                                       |
+| `breathing_from`    | text        | `ring`, or `heartbeat` when sleepywear read it from the heartbeat's rhythm.        |
+| `spo2_pct`          | %           | The night's median blood oxygen.                                                   |
+| `skin_temp_c`       | °C          | Two decimals.                                                                      |
+| `sleep_score`       | 0–100       | The ring's score, when it made one.                                                |
+
+Estimated nights always use the rules (open_health's signal staging), whichever model is picked on screen, so the file doesn't change with a display setting.
+
+### `night_vitals.csv`
+
+Each night's readings, about every five minutes, one reading per row, sorted by time within each night.
+
+| Column      | Notes                                                                  |
+| ----------- | ---------------------------------------------------------------------- |
+| `time`      | When the reading was taken.                                            |
+| `wake_date` | The night it belongs to, as in `nights.csv`.                           |
+| `measure`   | `heart_rate`, `hrv`, `spo2`, `breathing`, `skin_temp` or `movement`.   |
+| `value`     | Whole numbers, except `breathing` (one decimal) and `skin_temp` (two). |
+| `unit`      | `bpm`, `ms`, `%`, `per_min`, `c` or `s` (seconds of movement).         |
+
+### `daily_activity.csv`
+
+One row per day.
+
+| Column        | Unit    | Notes                                                    |
+| ------------- | ------- | -------------------------------------------------------- |
+| `date`        | date    | Local date.                                              |
+| `steps`       | steps   | Estimated from intensity, rounded to the nearest 100.    |
+| `active_kcal` | kcal    | Energy above rest.                                       |
+| `total_kcal`  | kcal    | Resting plus active; today counts only the hours so far. |
+| `distance_m`  | metres  | Steps × 43% of your height.                              |
+| `active_min`  | minutes | Minutes at 3 METs or more.                               |
+
+[Methods and evidence](/methods/) explains how each figure is worked out.
+
+### `sleepywear.sqlite`
+
+A self-contained copy of the database (a SQLite page backup), the same as the **Database** export. It holds ring data only; the pairing key is never in it. The tables are those of the `oura-store` event store:
+
+| Table        | What                                                                                                                                                                                                                                        |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `events`     | Every event the ring sent: `serial`, `tag` (the event type byte), `name`, `ring_timestamp` (the ring's own clock), `body` (the raw bytes), `decoded_json` (null when the type isn't decoded), `captured_unix` (when the phone received it). |
+| `device`     | The ring: `serial`, `hardware_id`, `firmware`, `api_version`, `mac`, `updated_unix`.                                                                                                                                                        |
+| `sync_state` | Per ring, the sync cursor (`next_cursor`) and `last_sync_unix`.                                                                                                                                                                             |
+| `readings`   | Single readings by `kind`, `value` and `unit`.                                                                                                                                                                                              |
+| `store_meta` | Store key/value metadata, such as the decoder version.                                                                                                                                                                                      |
+
+Because it's the store open_health's tools read, the file can be replayed on a computer with open_health's `oura --db <file>` command-line tool.
+
+## Research CSVs
+
+**CSVs** on the Raw data screen writes a ZIP for the last 7 days, in the phone's time zone, built by open_health's research export (the same bytes as its web dashboard and CLI). Every row is a value the ring recorded; nothing is averaged or scored. Each file has `utc_time`, `local_time`, `unix_s` and `clock_source` columns, and the ZIP includes its own README and a `manifest.json`. The streams sleepywear asks for:
+
+| File                     | What                                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `rr_intervals.csv`       | Every heartbeat: interval since the previous beat (`rr_ms`), `hr_bpm`, optical `amplitude`, and an `artifact` flag. |
+| `rr_quality.csv`         | Beats with the ring's quality flag, recorded intermittently.                                                        |
+| `sleep_movement_30s.csv` | Accelerometer statistics per 30-second window, during sleep.                                                        |
+| `motion_30s.csv`         | Accelerometer summary per 30 seconds, day and night, including `motion_seconds`.                                    |
+| `spo2_raw.csv`           | The red-to-infrared ratio (`r_ratio`) Oura's SpO2 curve uses, and the perfusion index.                              |
+| `skin_temperature.csv`   | Skin temperature in °C, from the roughly once-a-minute and the sleep temperature events.                            |
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `Sleepywear/Ring/CloudBackup.swift` (`ExportFolder`),
+  `Sleepywear/Views/RawDataView.swift`, `Sleepywear/Data/Activity.swift`; open-health at `8f616ec`:
+  `crates/oura-core/src/lib.rs`, `crates/oura-summary/src/research_export.rs`,
+  `vendor/oura-store/src/storage.rs`.
+</div>

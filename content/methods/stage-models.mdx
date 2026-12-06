@@ -1,0 +1,69 @@
+---
+title: 'Sleep stage models'
+description: "How sleepywear estimates stages for nights the ring didn't stage: open_health's rules, the bundled challenger model, or a sleepypod model you import, and how each is scored against the ring."
+keywords:
+  [
+    'stage model',
+    'sleep stages',
+    'challenger',
+    'sleepypod',
+    'core ml',
+    'mlmodel',
+    'random forest',
+    'kappa',
+    'feature contract',
+    'pod-native',
+  ]
+---
+
+import { Callout } from 'nextra/components'
+
+# Sleep stage models
+
+The ring stages most nights itself, and those stages are shown as they are. For a night it didn't stage (a flat battery is the usual cause, and some rings leave staging to the phone) sleepywear can estimate stages two ways, and never counts an estimate in the night's totals or score:
+
+- **Rules**: open_health's signal staging (`oura_summary::stage_nights_from_signals`) over the ring's heart rate, HRV and movement, in 30-second epochs. sleepywear's Rust crate runs it (`core/src/staging.rs`), so the result matches the open_health web dashboard's.
+- **A model**: the bundled challenger, or any model imported under [Settings › Sleep stage models](/guide/settings/#sleep-stage-models).
+
+On nights the ring did stage, the [Sleep tab](/guide/sleep/#estimates-vs-the-ring) shows how well the rules and each model agree with it, as the share of epochs and Cohen's κ, and Settings totals that over every such night. That is how a model earns trust on your own data before you rely on it.
+
+## What a model sees
+
+The same features sleepypod computes (`StageChallenger.swift` and `StageFeatures.swift` in sleepypod's iOS app): 5-minute epochs from the start of the night, epochs without a heartbeat skipped, values z-scored within the night.
+
+For each epoch, sleepywear's Rust crate reads the beats (the quality-gated green-LED stream, or the raw beat-to-beat stream with the same 30–240 bpm gate, whichever covers more of the night), the seconds of motion, the ring's 5-minute RMSSD values and its breathing estimates. `Sleepywear/Data/Staging.swift` turns them into columns:
+
+| Contract     | Columns                                                                                     |
+| ------------ | ------------------------------------------------------------------------------------------- |
+| `challenger` | `hrZ`, `hrStdZ`, `motionZ`, `nightFraction`                                                 |
+| `podNative`  | the four, plus `hrvRel`, `hrv15Rel`, `hr15StdRel`, `br15Std`, `motion15`, `minutesSinceBed` |
+
+sleepypod's `podContext` contract leans on bed-sensor movement, which a ring doesn't have, and is refused. Classes are sleepypod's: 0 wake, 1 light, 2 deep, 3 REM.
+
+## Importing a model
+
+- **Portable model** (`.json`): sleepypod's `candidate.json` from `training/scripts/retrain-models.py`, either a random forest as trees or a logistic regression as weights.
+- **Core ML** (`.mlmodel`): choose it together with its `.card.json`, which gives its version, `featureContract` and `testVectors`. It is compiled on the phone.
+
+Either is refused unless it uses one of the contracts above and reproduces every one of its own test vectors. Imported models are kept in the app's `Application Support/StageModels/` folder. Touch and hold one in Settings to remove it.
+
+## The bundled challenger
+
+`Sleepywear/Resources/StageModel/SleepStageChallenger.mlmodel` comes from sleepypod: a 100-tree random forest trained on Apple Watch heart rate and wrist motion scored by polysomnography (Walch 2019, PhysioNet, 31 people), after the method of [ojwalch/sleep_classifiers](https://github.com/ojwalch/sleep_classifiers). Its leave-one-subject-out κ on that set is 0.35.
+
+<Callout type="warning">
+  The challenger is weak. Treat its estimates as a rough sketch, and check its score against the
+  ring in Settings before relying on it. For scale, the ring itself against a sleep lab is about κ
+  0.65 (Robbins 2024).
+</Callout>
+
+The training data, "Motion and heart rate from a wrist-worn wearable and labeled sleep from polysomnography" (Walch, 2019), is published on PhysioNet under ODC-By 1.0, [doi:10.13026/hmhs-py35](https://doi.org/10.13026/hmhs-py35).
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `docs/stage-models.md`, `core/src/staging.rs`, `Sleepywear/Data/Staging.swift`,
+  `Sleepywear/Data/StageModels.swift`, `Sleepywear/Views/StageModelsSection.swift`, `NOTICE.md`.
+</div>

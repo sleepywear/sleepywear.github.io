@@ -1,0 +1,81 @@
+---
+title: 'Settings'
+description: 'Settings: the ring and its pairing key, background sync, iCloud backup and the files folder, your body figures, sleep stage models, and the danger zone.'
+keywords:
+  [
+    'settings',
+    'pairing key',
+    'face id',
+    'background sync',
+    'icloud',
+    'files folder',
+    'body profile',
+    'stage models',
+    'forget',
+    'factory reset',
+    'methods',
+  ]
+---
+
+# Settings
+
+Open Settings with the gear at the top of the [Ring tab](/guide/ring/). Sections appear in this order.
+
+## Ring
+
+The ring's name, serial (known after the first sync), model, firmware, and the date this iPhone paired with it.
+
+## Pairing key
+
+The key in groups of four characters, all but the last group masked. **Reveal** asks for Face ID or your passcode before showing it; **Copy** puts it on the clipboard. Anyone with this key and the ring nearby can read the ring, so keep copies somewhere private. [Pairing and sync](/guide/pairing/#your-key-on-other-devices) explains where the key lives.
+
+## Sync
+
+**Sync in the background**, off by default. When on, iOS may wake sleepywear a few times a day to read the ring, so your data is ready when you open it. Each sync keeps Bluetooth busy for up to a minute, which uses battery on the iPhone and, more noticeably, on the ring. Off, sleepywear syncs only when you open it. See [background sync](/guide/pairing/#background-sync). Not shown in sample data.
+
+## iCloud
+
+- **Pairing key**: always **In iCloud Keychain**.
+- **Data backup**: where the iCloud copy of the database stands (up to date and when, backing up, restoring, iCloud is off, or couldn't back up).
+- **Back up to iCloud**: on by default. After every sync, a copy of the ring's database goes to your private iCloud database, so a new or second iPhone starts with your history.
+- **Keep a files folder**: off by default. After every sync, rewrites a folder of the database and CSVs in iCloud Drive for other apps to read. When it's on, Settings shows where the folder is, when it was last written, its path on a Mac with a **Copy path** button, and **Open in Files**.
+
+Your data goes to your own iCloud and nowhere else; sleepywear has no account and no server. [Your data and exports](/guide/your-data/) covers both in detail.
+
+## You
+
+Your sex, age, height and weight, which the energy and distance estimates scale to. Until you save your own, sleepywear assumes a 35-year-old who is 170 cm and 70 kg. Resting energy uses the Mifflin–St Jeor equation (Frankenfield 2005) and distance a step of 43% of your height (Schantz 2022). These stay on the iPhone, in a `profile.json` beside the database. Not shown in sample data.
+
+## Sleep stage models
+
+Which stager estimates nights the ring didn't stage, and how each one scores against the ring on the nights it did:
+
+- **Built in · open_health's signal staging**: the rules.
+- **Bundled**: the challenger model from sleepypod.
+- **Imported**: models you add with **Import a model…**: a portable model (`.json`) trained with sleepypod, or a Core ML model (`.mlmodel`) chosen together with its `.card.json`.
+
+A model has to use sleepypod's challenger inputs (heart rate, its spread, movement, time of night) or its pod-native ones (adding HRV, breathing and 15-minute windows), and reproduce its own test vectors, or it's refused. Scores are the share of epochs that agree with the ring and Cohen's κ (0 is chance, 1 is perfect). Touch and hold an imported model to remove it. [Sleep stage models](/methods/stage-models/) has the full contract.
+
+## Sample data
+
+In sample data, **Exit sample data** takes you back to pairing a ring. Nothing in it was real, and nothing is kept.
+
+## Danger zone
+
+- **Forget this ring**: removes the key from iCloud Keychain and the ring's data from this iPhone.
+- **Factory-reset ring**: erases the ring so it can be paired again; anything not yet synced is lost.
+
+Both ask for confirmation first. [Forget or reset](/guide/pairing/#forget-or-reset) explains what each leaves behind.
+
+## About
+
+The app's version, the ring core's version, and **Methods & sources**: how each figure is worked out, with links to the studies. The [methods](/methods/) page has the same content.
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `Sleepywear/Views/SettingsSheet.swift`, `Sleepywear/Views/StageModelsSection.swift`,
+  `Sleepywear/Ring/RingStore.swift`, `Sleepywear/Data/Activity.swift`.
+</div>

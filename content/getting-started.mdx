@@ -1,0 +1,78 @@
+---
+title: 'Get started'
+description: 'Build sleepywear from source, pair your Oura ring, or look around with sample data first.'
+keywords: ['install', 'build', 'xcode', 'xcodegen', 'rustup', 'pair', 'sample data', 'demo']
+---
+
+import { Callout } from 'nextra/components'
+
+# Get started
+
+sleepywear is an iPhone app that pairs with an Oura ring and reads its data straight over Bluetooth. There is no sleepywear account and no sleepywear server: the ring's pairing key is kept in your iCloud Keychain, and everything the ring sends is stored on your iPhone, with an optional copy in your own iCloud. It belongs to the same family as [sleepypod](https://sleepypod.github.io/) and [seedypod](https://seedypod.github.io/), and shares their design language.
+
+<Callout type="info">
+  sleepywear isn't on the App Store or TestFlight yet. For now you build it from source with Xcode
+  and run it on your own iPhone. The source is at
+  [github.com/sleepywear/ios](https://github.com/sleepywear/ios).
+</Callout>
+
+<div className="media-grid">
+  <PhoneFrame
+    src="/media/ios-welcome"
+    alt="sleepywear welcome screen: the ring mark, 'No account · No cloud of ours', and the buttons Pair my ring, I already have a pairing key, and Explore with sample data"
+    caption="The first screen: pair a ring, use a key you already have, or explore sample data."
+  />
+  <PhoneFrame
+    src="/media/ios-sleep"
+    alt="sleepywear Sleep tab in sample data: a banner saying Sample data with an Exit button, last night's time asleep and score, and the sleep stages"
+    caption="Sample data fills every tab, with a banner to leave it."
+  />
+</div>
+
+## What you need
+
+- An iPhone on iOS 26 or later (the project's deployment target), and a Mac with Xcode 26 or later.
+- An Oura ring. sleepywear can [pair a factory-reset ring](/guide/pairing/#pair-a-factory-reset-ring) or [use a pairing key you already have](/guide/pairing/#use-an-existing-pairing-key). To only look around, you don't need a ring at all: see [sample data](#look-around-with-sample-data).
+- An Apple developer account to sign the build for your device. The project uses automatic signing with iCloud (CloudKit and iCloud Drive) entitlements; see [Build from source](/developers/building/#signing) for building under your own team.
+
+## 1. Build the app
+
+The app is SwiftUI. The ring protocol, sync and summaries are Rust, built into a static library the app links. You need Homebrew's `xcodegen` and `rustup`:
+
+```sh
+brew install xcodegen rustup
+git clone https://github.com/sleepywear/ios.git
+cd ios
+scripts/build-core.sh        # Rust ring core → Vendor/
+xcodegen generate            # Sleepywear.xcodeproj from project.yml
+open Sleepywear.xcodeproj
+```
+
+`scripts/build-core.sh` adds the `aarch64-apple-ios` and `aarch64-apple-ios-sim` Rust targets if they're missing, builds `sleepywear-core` for device and simulator, generates the Swift bindings with UniFFI, and writes `Vendor/RingCore.xcframework` and `Vendor/Generated/`. Neither `Vendor/` nor the generated Xcode project is committed. Then pick your iPhone in Xcode and run. The simulator works too, with [sample data](#look-around-with-sample-data); it has no Bluetooth to reach a ring. [Build from source](/developers/building/) has the details.
+
+## 2. Pair your ring
+
+Put the ring on its charger next to your iPhone, open sleepywear and tap **Pair my ring**. The app finds the ring, creates a pairing key on the phone, installs it on the ring and saves it to your iCloud Keychain. It then shows you the key once: copy it somewhere safe. [Pairing and sync](/guide/pairing/) explains each step, how to use a key you already have, and what to do if pairing fails.
+
+Pairing a new key needs a factory-reset ring. If your ring already has a key you can get at, for example from a desktop pairing or another app that exports it, use that key instead; otherwise factory-reset the ring first.
+
+## 3. Sync
+
+sleepywear reads the ring every time you open it, unless it read it in the last ten minutes. Pull down on any tab to sync again. The first sync brings over everything the ring has stored, which can take a while; keep the ring close. After a sync, the [Sleep](/guide/sleep/), [Heart](/guide/heart/) and [Activity](/guide/activity/) tabs fill in from the new data.
+
+A ring paired with sleepywear starts with most of its background measurements switched off, so the app turns them all on right after pairing. You can check or change them on the [Ring tab](/guide/ring/#measurements).
+
+## Look around with sample data
+
+On the first screen, tap **Explore with sample data**. Every tab fills with made-up nights and days, no ring needed: eight nights out of the last nine, one of them not staged by the ring (so you can see [estimated stages](/guide/sleep/#nights-the-ring-didnt-stage)), a day of heart rate, pulse waveform bursts and activity. A **Sample data** banner on each tab, and a section in Settings, take you back out. Nothing about a real pairing is touched while sample data is on, and nothing from it is kept.
+
+For screenshots, launching the app with `-demo` on the command line starts it in sample data, and `-tab sleep|heart|activity|ring` opens a tab.
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `README.md`, `project.yml`, `scripts/build-core.sh`,
+  `Sleepywear/Views/Onboarding.swift`, `Sleepywear/Data/DemoData.swift`.
+</div>

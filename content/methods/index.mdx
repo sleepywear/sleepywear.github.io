@@ -1,0 +1,144 @@
+---
+title: 'Methods and evidence'
+description: 'How sleepywear works out each figure it shows, the published studies behind each method, and what is not validated anywhere.'
+keywords:
+  [
+    'methods',
+    'evidence',
+    'validation',
+    'accuracy',
+    'resting heart rate',
+    'hrv',
+    'spo2',
+    'breathing',
+    'skin temperature',
+    'steps',
+    'energy',
+    'pulse waveform',
+  ]
+---
+
+import { Callout } from 'nextra/components'
+
+# Methods and evidence
+
+Every figure sleepywear works out, or takes from the ring and shows, was checked against published studies in December 2026. This page records how each is worked out, what changed in the app as a result, and what isn't validated anywhere. The app shows the same methods under **Settings › Methods & sources** and on each vital's detail screen; full citations are on [Sources](/methods/sources/).
+
+<Callout type="warning">
+  Ring readings are estimates for your own tracking, not a medical device.
+</Callout>
+
+## How each figure is worked out
+
+### Resting heart rate
+
+The lowest ten minutes in a row of the night: two back-to-back five-minute averages from the ring, as Oura samples its nightly low, rather than the single lowest five minutes, which noise pulls down. Over a night, the ring's heart rate is within about 1 bpm of an ECG (Kinnunen 2020; Dial 2025). It has been validated in sleep, not while you're moving.
+
+### HRV
+
+RMSSD, how much the time between heartbeats changes from one beat to the next, in milliseconds. The ring works it out over five minutes at a time while you sleep, and the night's figure is their average, the method Oura uses. Nightly values usually agree with an ECG within 5–10% (Cao 2022; Dial 2025), though some studies find the ring reads high HRV low (Miller 2022). A single five-minute value is much noisier than the night.
+
+### Daytime heart rate
+
+The median of each five minutes of beats that passed the ring's own quality check, from 30 to 240 bpm. Ring heart rate has been validated mainly in sleep, not while moving.
+
+### Breathing rate
+
+Breaths per minute from how breathing speeds and slows the heart: the ring's own estimate, or, for rings that don't make one, sleepywear's, from the strongest rhythm between 6 and 30 a minute in the time between beats (Schäfer & Kratky 2008). Only the stretches the ring scored as sleep count, and the night's figure is their median, which ignores stray readings (Miller 2020). After 14 nights, a rise of at least max(1, 2 SD) above the median of the last 30 nights is noted: a rise of 3 or more is rare when well and often comes with an infection (Natarajan 2021). A whole night's figure is typically within about 0.5–1 breath a minute of a sleep lab (Charlton 2016; Natarajan 2021).
+
+### Blood oxygen
+
+The ring compares how your finger absorbs red and infrared light and turns that ratio into a percentage with Oura's calibration curve, as all pulse oximeters do (Nitzan 2014). Ratios outside 0.40–1.45 are dropped as artefacts, with a floor of 70%. The night's figure is the median reading, with the share of readings under 90%, the level sleep studies count time below (Baumert 2020). Rings that send percentages directly (`spo2_event`) are read as they come. No independent study has yet checked the ring's oxygen readings against blood samples, and movement, cold hands and darker skin can make oximeters read high (Louie 2018; Sjoding 2020).
+
+### Skin temperature
+
+The ring's stable sleeping finger temperature; fingers warm as you fall asleep (Kräuchi 1999), so the ring takes a level rather than an average. sleepywear shows it against the median of your last 30 nights once there are 14; a shorter baseline is too noisy (Maijala 2019). Deviations are tiered: under 0.3 °C is ordinary, 0.3 mild, 0.5 notable, 1.0 a large change. A cycle's second half adds about 0.3 °C (Maijala 2019) and fevers about 0.6 °C (Smarr 2020). The sensor resolves about 0.07 °C but isn't calibrated as body temperature.
+
+### Sleep stages
+
+The ring's own staging in 30-second steps. It matches a sleep lab on about 4 of every 5 steps, and on asleep vs awake about 9 of 10; brief wakes are the least reliable (Svensson 2024; Robbins 2024).
+
+### Estimated stages
+
+Only for nights the ring didn't stage, and never counted in a night's totals. The rules are open_health's signal staging over heart rate, HRV and movement. A model sees each 5-minute epoch's heart rate, its spread and movement (plus HRV and breathing for sleepypod's pod-native models), z-scored within the night as sleepypod computes them. See [Sleep stage models](/methods/stage-models/).
+
+### Time asleep
+
+Charts mark 7 hours, the least adults should regularly sleep (Watson 2015).
+
+### Restlessness
+
+A restless stretch is two or more 30-second windows in a row with at least 5 seconds of movement. This threshold is sleepywear's own: actigraphy has no standard one (Smith 2018).
+
+### Steps
+
+Each minute's intensity becomes a walking cadence by the CADENCE-Adults regression, cadence = (MET + 6.6429) / 0.0954, capped at 150 steps a minute, none under 2.5 METs (Tudor-Locke 2020). Rings tend to count 1,000–4,000 more steps a day than a pedometer (Kristiansson 2023).
+
+### Energy
+
+Resting energy from the Mifflin–St Jeor equation (Frankenfield 2005), counted only for the part of today that has passed. Active energy is each minute's METs above 1, scaled to that resting rate rather than the standard 1 kcal per kg an hour, which overstates rest by about a fifth (Byrne 2005).
+
+### Distance
+
+Steps times a step length of 43% of your height (Schantz 2022).
+
+### Active minutes
+
+Minutes at moderate or vigorous effort: 3 METs or more (Piercy 2018).
+
+### Pulse waveform
+
+Raw light readings, band-passed at 0.5–15 Hz with a zero-phase Butterworth filter, run forward and backward so beats keep their timing (Goda 2024); turned so the steeper slope rises; the sample rate timed from each burst's own records where it can be; and marked noisy when the skewness is 0.5 or less, after Elgendi's skewness index (Elgendi 2016). The method draws on Wolling 2021, Goda 2024, Jerve 2024 and Elgendi 2016. The cut-off is 0.5 rather than Elgendi's 0 because, after turning the trace by slope, pure noise scored up to about 0.3 in sleepywear's tests and a clean synthetic beat about 1.8.
+
+## What changed after the review
+
+| Figure                    | Before                                                      | Now                                                                                                       | Evidence                                          |
+| ------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Resting heart rate        | Lowest single 5-min average (core)                          | Lowest mean of two back-to-back 5-min averages (10 min)                                                   | Dial 2025; Kinnunen 2020                          |
+| Blood oxygen, night       | Mean (core)                                                 | Median of readings, plus % of readings under 90%                                                          | Baumert 2020                                      |
+| Blood oxygen, day         | Clamped to 85–100                                           | Ratios outside 0.40–1.45 dropped as artefacts; floor 70                                                   | ISO 80601-2-61; Nitzan 2014                       |
+| Breathing rate            | "average" label                                             | Labelled as the median it is; after 14 nights, a rise ≥ max(1, 2 SD) above the 30-night median is noted   | Miller 2020; Natarajan 2021                       |
+| Skin temperature baseline | Median of up to 30 nights, from 3                           | From 14 nights; deviations tiered 0.3 / 0.5 / 1.0 °C                                                      | Maijala 2019; Smarr 2020                          |
+| Steps (estimated)         | Flat 105/min at 2.5–7 MET, 150 above (core)                 | CADENCE-Adults regression, capped at 150, none under 2.5 MET                                              | Tudor-Locke 2020                                  |
+| Active energy             | (MET − 1) × kg / 60 (core)                                  | (MET − 1) × resting kcal/day / 1440                                                                       | Byrne 2005                                        |
+| Total energy              | Full-day Schofield BMR + active (core)                      | Mifflin–St Jeor, only the elapsed part of today                                                           | Frankenfield 2005                                 |
+| Distance                  | 0.762 m per step (core)                                     | 0.43 × height                                                                                             | Schantz 2022                                      |
+| Active minutes            | 15-min buckets with mean MET ≥ 2.5                          | Minutes at ≥ 3 MET                                                                                        | Piercy 2018                                       |
+| Body figures              | Core default (30 y, M, 178 cm, 75 kg), no way to change     | Settings › You writes the core's `profile.json`                                                           | —                                                 |
+| Restless stretches        | Every 30-s window with ≥ 5 s motion                         | Two or more such windows in a row (sleepywear's threshold, labelled as such)                              | Smith 2018                                        |
+| Pulse waveform            | Raw minus a 1-s moving average, upside down, 150 Hz assumed | Zero-phase Butterworth 0.5–15 Hz; turned by slope; rate timed per burst; noisy bursts flagged by skewness | Wolling 2021; Goda 2024; Jerve 2024; Elgendi 2016 |
+
+"Core" is the shared Rust ring core (open_health and open_oura). Activity is recounted in Swift from the ring's `activity_information` events, one MET a minute. Each event's time marks the **end** of its run of minutes; the core places them after the event instead.
+
+## How the data is displayed
+
+- The first sleep-stage colours failed a colour-blind check: REM and light sleep merged under deuteranopia (ΔE 2.4). The current stage colours pass adjacent-pair checks in both light and dark mode (light worst ΔE 9.6, dark 8.3; normal vision ≥ 15).
+- Each row of a vitals timeline prints its range, and nightly trends label their highest and lowest nights, so values don't depend on scrubbing.
+- Time-asleep bars carry a 7-hour reference line (Watson 2015).
+- Notes give accuracy where it's known: stages (Svensson 2024; Robbins 2024), steps (Kristiansson 2023), heart rate and HRV (Dial 2025; Cao 2022).
+
+## For the shared core
+
+These belong in open_health / open_oura rather than the app, and haven't been changed in sleepywear:
+
+- SpO2 ignores the perfusion index. Studies discard PI under 0.5% and flag 0.5–1% (Gudelunas 2024), but the ring's PI scale is unconfirmed, so real nights need checking before gating on it. Nightly values are clamped at 85, which hides the 70–85 range oximeters are tested over.
+- Breathing windows are gated at 4–40 a minute; 6–30 is the evidence-based range (Natarajan 2021).
+- The skin-temperature fallback is the mean of all samples; the median is more robust.
+- Awakenings count every wake epoch; studies count those of at least 2 epochs (1 minute), and Oura's wake specificity is only 48–75%.
+- Sleep need is learned from mean habitual sleep; the 75th percentile is closer to need (Klerman & Dijk 2005; Kitamura 2016).
+- `activity_information` minutes are placed after the event time rather than before it.
+
+## Not validated anywhere
+
+- Oura SpO2 against arterial blood gas: no independent peer-reviewed study found.
+- Oura heart rate while awake or moving: validations are in sleep or seated rest.
+- Oura breathing rate against polysomnography: only a company blog post.
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `docs/evidence.md`, `Sleepywear/Views/MethodsView.swift`,
+  `Sleepywear/Views/SleepScreen.swift`, `Sleepywear/Data/Sources.swift`.
+</div>

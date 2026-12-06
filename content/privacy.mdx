@@ -1,0 +1,45 @@
+---
+title: 'Privacy'
+description: 'sleepywear has no account and no server. What it stores, where, and what leaves your iPhone.'
+keywords: ['privacy', 'data', 'icloud', 'no account', 'no server', 'telemetry']
+---
+
+# Privacy
+
+sleepywear has no account, no server and no analytics. It talks to two things: your ring, over Bluetooth, and, if you let it, your own iCloud.
+
+## What stays on your iPhone
+
+- Every event the ring sends, in a SQLite database in the app's own storage.
+- Your sex, age, height and weight, if you enter them for the energy estimates.
+- Imported sleep stage models.
+- Settings, the ring's serial, and the last-known measurement states.
+
+## What goes to your iCloud
+
+Only Apple's iCloud, under your Apple Account. sleepywear's developers can't read any of it.
+
+- **The pairing key**, in iCloud Keychain, which is end-to-end encrypted. This is how a new iPhone can open your ring without you typing the key. With iCloud Keychain off, the key stays on the device.
+- **A copy of the database**, in your private iCloud database, if **Back up to iCloud** is on (it is by default). Turn it off in [Settings](/guide/settings/#icloud).
+- **A folder of files** in your iCloud Drive, only if you turn on **Keep a files folder**.
+
+## What leaves otherwise
+
+Nothing, unless you send it: the **Database** and **CSVs** exports on the Ring tab go wherever you choose in the share sheet. Links under Methods & sources open the papers' DOI pages in your browser.
+
+Bluetooth is used only to talk to the ring. Face ID is used only to reveal the pairing key in Settings.
+
+## Removing your data
+
+**Settings › Forget this ring** deletes the database from the iPhone, deletes its iCloud backup, and removes the key from iCloud Keychain on all your devices. The files folder, if you kept one, stays in iCloud Drive until you delete it.
+
+[Your data and exports](/guide/your-data/) has the details.
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `Sleepywear/Ring/RingStore.swift`, `Sleepywear/Ring/Keychain.swift`,
+  `Sleepywear/Ring/CloudBackup.swift`, `Sleepywear/Views/SettingsSheet.swift`, `project.yml`.
+</div>

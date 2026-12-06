@@ -1,0 +1,90 @@
+---
+title: 'Your data and exports'
+description: "Where sleepywear keeps your ring's data: the database on the iPhone, the iCloud backup, the iCloud Drive files folder, and one-off exports."
+keywords:
+  [
+    'icloud',
+    'backup',
+    'restore',
+    'files folder',
+    'icloud drive',
+    'export',
+    'csv',
+    'sqlite',
+    'nights.csv',
+    'night_vitals.csv',
+    'daily_activity.csv',
+  ]
+---
+
+import { Callout } from 'nextra/components'
+
+# Your data and exports
+
+sleepywear has no account and no server. Everything it knows lives in four places, all yours:
+
+| Where                        | What                                                            | When                                                   |
+| ---------------------------- | --------------------------------------------------------------- | ------------------------------------------------------ |
+| The iPhone                   | `sleepywear.db`, a SQLite database of every event the ring sent | Always                                                 |
+| Your iCloud Keychain         | The ring's pairing key, and its serial                          | Always (on this device only if iCloud Keychain is off) |
+| Your private iCloud database | A copy of the database, one per ring                            | **Back up to iCloud**, on by default                   |
+| iCloud Drive › sleepywear    | The database and CSVs, for other apps                           | **Keep a files folder**, off by default                |
+
+## On the iPhone
+
+Each sync copies the ring's new events into `sleepywear.db` in the app's Application Support folder. Every screen is computed from it, and the [Ring tab](/guide/ring/#stored-on-this-iphone) shows how big it is. [Forgetting the ring](/guide/pairing/#forget-or-reset) deletes it.
+
+## iCloud backup
+
+With **Back up to iCloud** on in [Settings](/guide/settings/#icloud), sleepywear uploads a copy of the database to your private CloudKit database after every sync, replacing the previous one: one record per ring, named after its serial. The upload is a consistent, vacuumed snapshot rather than the live file.
+
+On a new or second iPhone, the pairing key arrives through iCloud Keychain. On sleepywear's first launch there, if there's no database yet, it restores the backup for that ring before the first sync, so your history is there straight away.
+
+Forgetting or factory-resetting the ring deletes its backup, so a stale copy can't be restored later. If you're signed out of iCloud, Settings shows **iCloud is off** and nothing is uploaded.
+
+## Files folder
+
+**Keep a files folder** keeps a folder of plain files that other apps (a spreadsheet, a notebook, your own scripts) can read from a stable path. It's rewritten after every sync, one file per kind covering all your history, each replaced in place, so a path you copy once keeps working.
+
+The folder is **Files › iCloud Drive › sleepywear**. On a Mac signed in to the same iCloud account it's at:
+
+```text
+~/Library/Mobile Documents/iCloud~com~jonathanng~sleepywear/Documents
+```
+
+With iCloud Drive off it's kept **On My iPhone › sleepywear** instead. When the setting is on, Settings shows which, when it was last written, a **Copy path** button and **Open in Files**.
+
+| File                 | What                                                                                                                                |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `sleepywear.sqlite`  | Everything the ring sent: every event with its raw bytes and decoded JSON.                                                          |
+| `nights.csv`         | One row per night: times, time asleep, stages, resting heart rate, HRV, breathing, blood oxygen, skin temperature, score.           |
+| `night_vitals.csv`   | Each night's readings, about every five minutes: heart rate, HRV, SpO2, breathing, skin temperature, movement. One reading per row. |
+| `daily_activity.csv` | One row per day: steps, energy, distance and minutes at 3 METs or more.                                                             |
+| `README.txt`         | A short description of the files.                                                                                                   |
+
+Times are local, in ISO 8601 with the UTC offset. A blank cell means not recorded. Files are written with file coordination, so iCloud Drive never uploads one half-written. [Export file formats](/developers/export-formats/) lists every column.
+
+<Callout type="info">
+  In `nights.csv`, `stages_from` is `ring`, or `rules estimate` on a night the ring didn't stage,
+  and `breathing_from` is `ring`, or `heartbeat` when sleepywear read breathing from the heartbeat's
+  rhythm. The CSV always uses the rules for estimated nights, whichever model you've picked on
+  screen.
+</Callout>
+
+## One-off exports
+
+On the Ring tab, [Raw data](/guide/ring/#raw-data) exports the whole database, or research CSVs of the last 7 days, through the share sheet: AirDrop it to a Mac, save it to Files, or send it to another app.
+
+## Sample data
+
+Sample data is made up when the app draws it and never written anywhere. It isn't backed up and doesn't go in the files folder.
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `Sleepywear/Ring/CloudBackup.swift` (`CloudBackup`, `ExportFolder`),
+  `Sleepywear/Ring/RingStore.swift`, `Sleepywear/Ring/Keychain.swift`,
+  `Sleepywear/Views/RawDataView.swift`.
+</div>

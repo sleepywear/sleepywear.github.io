@@ -1,0 +1,84 @@
+---
+title: 'Pairing and sync'
+description: 'Pair a factory-reset Oura ring or use an existing key, keep the key safe, and how sleepywear syncs.'
+keywords:
+  [
+    'pair',
+    'pairing key',
+    'factory reset',
+    'bluetooth',
+    'icloud keychain',
+    'sync',
+    'background sync',
+    'forget',
+  ]
+---
+
+import { Callout } from 'nextra/components'
+
+# Pairing and sync
+
+An Oura ring only talks to a phone that holds its pairing key: a 16-byte secret, written as 32 hexadecimal characters. The ring stores the key but never gives it back, so whoever installs a key has the only copy. sleepywear keeps that copy in your iCloud Keychain.
+
+<PhoneFrame
+  src="/media/ios-welcome"
+  alt="sleepywear welcome screen with Pair my ring, I already have a pairing key, and Explore with sample data"
+  caption="Reads your ring directly over Bluetooth. Your data stays on this iPhone and in your own iCloud."
+/>
+
+## Pair a factory-reset ring
+
+1. Put the ring on its charger and keep it next to the iPhone.
+2. Tap **Pair my ring**. sleepywear asks for Bluetooth access the first time, then shows **Searching for rings nearby**. This usually takes a few seconds. Once it sees a ring it keeps listening briefly so the strongest signal wins, and it ignores the Ring 5 charging case, which advertises an Oura-like name but isn't a ring. You can cancel while it's still searching.
+3. It creates a new key on the iPhone and installs it on the ring.
+4. The key is saved to your iCloud Keychain right away, and then shown once on **Save your pairing key**, in groups of four characters. Tap **Copy key** and keep it somewhere safe, then **Continue**.
+5. sleepywear turns on all of the ring's background measurements. A ring paired outside Oura's own app starts with most of them off, and nothing else would turn them on.
+
+<Callout type="warning">
+  Without the key, the ring has to be factory-reset before it can pair again. iCloud Keychain keeps
+  a copy for you, but if you turn iCloud Keychain off or [forget the ring](#forget-or-reset), a copy
+  you saved yourself is the only way back in.
+</Callout>
+
+## Use an existing pairing key
+
+If your ring already has a key you can get at, for example from a desktop pairing or another app that exports it, tap **I already have a pairing key** and paste it. sleepywear accepts the 32 hex characters with the spaces, colons or line breaks a copied key often picks up. It has to be this ring's key: the ring refuses any other. sleepywear syncs as soon as you tap **Use this key**.
+
+## Your key on other devices
+
+Because the key is in iCloud Keychain, which is end-to-end encrypted, it follows you to a new or second iPhone signed in to the same Apple Account. Open sleepywear there and it finds the key without you typing it. If you back up to iCloud, it also restores the ring's history from your [iCloud backup](/guide/your-data/#icloud-backup) on its first launch.
+
+In [Settings](/guide/settings/#pairing-key) the key is masked; **Reveal** asks for Face ID or your passcode first, and **Copy** puts it on the clipboard. Anyone with the key and the ring nearby can read the ring.
+
+## Syncing
+
+A sync connects to the ring, authenticates with the key, and copies every event the ring has stored since the last sync into a SQLite database on the iPhone. Then sleepywear recomputes the summaries on every tab from that database and, if they're switched on, updates the [iCloud backup](/guide/your-data/#icloud-backup) and the [files folder](/guide/your-data/#files-folder).
+
+- **When you open the app** it syncs, unless the ring was read in the last ten minutes.
+- **Pull down** on any data tab, or tap **Sync now** on the [Ring tab](/guide/ring/), to sync again.
+- The screen stays awake while the ring is connected. Looking for the ring can be cancelled; once connected, an operation runs to the end so the ring is never left half-written.
+
+The Ring tab shows how long the last sync took and how many readings it brought over.
+
+### Background sync
+
+Off by default. Switch on **Sync in the background** in [Settings](/guide/settings/#sync) and iOS may wake sleepywear a few times a day to read the ring, so your data is ready when you open it. iOS picks the times, each at least an hour after you leave the app or after the last background sync, and runs it less often the less you use the app. A background sync goes straight to the ring this iPhone last connected to (iOS won't run an open Bluetooth scan in the background) and gives up quietly if the ring isn't in range.
+
+Each sync keeps Bluetooth busy for up to a minute, which uses battery on the iPhone and, more noticeably, on the ring. Left off, sleepywear only syncs when you open it.
+
+## Forget or reset
+
+Both are in [Settings › Danger zone](/guide/settings/#danger-zone), and both ask first.
+
+- **Forget this ring** removes the key from iCloud Keychain on all your devices, deletes the ring's data from this iPhone, and deletes its iCloud backup. The ring itself is untouched and stays locked to that key, so unless you saved the key somewhere else, only a factory reset from the charging dock gets you back in.
+- **Factory-reset ring** erases the ring's pairing key, its Bluetooth bonds and anything it hasn't synced yet, then forgets it on this iPhone. It can't be undone, but you can pair the ring again afterwards. sleepywear only wipes the ring whose serial it knows, so sync at least once first.
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `Sleepywear/Views/Onboarding.swift`, `Sleepywear/Ring/RingStore.swift`,
+  `Sleepywear/Ring/RingLink.swift`, `Sleepywear/Ring/Keychain.swift`,
+  `Sleepywear/Views/SettingsSheet.swift`, `core/src/lib.rs`.
+</div>
