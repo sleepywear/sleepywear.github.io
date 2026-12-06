@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "sample-data mode (-demo -tab activity), dark appearance",
+      "output": "ios-activity-dark.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "782ba36a4ee4e58031d4401400672d13350babc132633ff2b0faec611de8989d",
+      "bytes": 203541,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "sample-data mode (-demo -tab activity), light appearance",
+      "output": "ios-activity-light.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "d1b379afab2fcc825f886e8e8735de62351f2df72cfa66720e602b7a4a0661c9",
+      "bytes": 182747,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "sample-data mode (-demo -tab heart -scrollBottom YES), dark appearance",
+      "output": "ios-heart-bottom-dark.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "6f37f0c3d3cc69516767195523288f47676a5c13f5c8bcf0cf983a1ad5533f95",
+      "bytes": 296280,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "sample-data mode (-demo -tab heart -scrollBottom YES), light appearance",
+      "output": "ios-heart-bottom-light.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "c23d7141e7f3ba31e9911205201b705850e14ddd69a2678d6f64e2b6e01254ee",
+      "bytes": 219903,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "sample-data mode (-demo -tab heart), dark appearance",
+      "output": "ios-heart-dark.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "29e6ea4bd9d713a1652f6ca30a1cadbb34b94e22ece64f853254ba13a9daa57b",
+      "bytes": 176466,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "sample-data mode (-demo -tab heart), light appearance",
+      "output": "ios-heart-light.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "cbece2acd2419dd8fed7580bba40aef1979c29a81d040bed441552ed3645c61f",
+      "bytes": 157166,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "sample-data mode (-demo -tab ring -scrollBottom YES), dark appearance",
+      "output": "ios-ring-bottom-dark.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "fcb2a74d8ca3f74f959319202ebd42eaeb6909990edad7df7704e9edb56bbee9",
+      "bytes": 248776,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "sample-data mode (-demo -tab ring -scrollBottom YES), light appearance",
+      "output": "ios-ring-bottom-light.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "3fcc7f7913b2040f2a1957d4a34e3676d4e5b986c475c5fbca4208b2cd5878fd",
+      "bytes": 243972,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "sample-data mode (-demo -tab ring), dark appearance",
+      "output": "ios-ring-dark.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "d4370b02762874994dafd31d7b402e69883c2c100974a8a4be43932c445bafb9",
+      "bytes": 152723,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "sample-data mode (-demo -tab ring), light appearance",
+      "output": "ios-ring-light.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "7b799c83127468de24c315972a79720b0d6d0f732449c8de6b98fb61c8c5a984",
+      "bytes": 144070,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "sample-data mode (-demo -tab sleep -scrollBottom YES), dark appearance",
+      "output": "ios-sleep-bottom-dark.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "98c2f46d9d2f6c8a27859bd889be000db7e3188872a3a46ffe7f15ef5c47a0e6",
+      "bytes": 294212,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "sample-data mode (-demo -tab sleep -scrollBottom YES), light appearance",
+      "output": "ios-sleep-bottom-light.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "e1b69f0898e59fc74a80189d939059f06558544aa05d44a943db4798047c1442",
+      "bytes": 251753,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "sample-data mode (-demo -tab sleep), dark appearance",
+      "output": "ios-sleep-dark.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "29c2d170f5abcf851954468e4f36df9359fcf39ea460ab94382fafb052a8269d",
+      "bytes": 163976,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "sample-data mode (-demo -tab sleep -night 2), dark appearance",
+      "output": "ios-sleep-estimated-dark.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "1748b0826455bd8082486b4fb705b8dcb9fe2ab8d3dd00b71c51bd935a17ada6",
+      "bytes": 164131,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "sample-data mode (-demo -tab sleep -night 2), light appearance",
+      "output": "ios-sleep-estimated-light.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "ee370217151be72d31b075da8da3132a2d5dfd7a39f0bfb1da19deccf623ad41",
+      "bytes": 157447,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "sample-data mode (-demo -tab sleep), light appearance",
+      "output": "ios-sleep-light.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "cab8b74f11d4ccdc8e343ac5b24a37e680fa847e67083584ac265ea8e0d02a94",
+      "bytes": 156890,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "welcome screen on a fresh install, dark appearance",
+      "output": "ios-welcome-dark.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "7be908487d68db85c493959dbd0fb4595e07040ba851ede51bb2e603440e5046",
+      "bytes": 142510,
+      "width": 552,
+      "height": 1200
+    },
+    {
+      "repository": "sleepywear/ios",
+      "commit": "7a0c003378913cdf3271d701808a4a6bf43607af",
+      "source": "welcome screen on a fresh install, light appearance",
+      "output": "ios-welcome-light.png",
+      "method": "scripts/capture-ios.sh (iPhone 17 Pro simulator, xcrun simctl io screenshot, sips -Z 1200)",
+      "sha256": "e1395ed061126e4b445986900bef89abd502745ca15ab5a363907b53e3059f22",
+      "bytes": 144066,
+      "width": 552,
+      "height": 1200
+    }
+  ]
+}

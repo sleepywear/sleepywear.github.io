@@ -1,0 +1,49 @@
+---
+title: 'About sleepywear'
+description: 'Why sleepywear exists, where it stands, its licence and credits, and its relationship to Oura.'
+---
+
+# About sleepywear
+
+An Oura ring records a lot: heart rate and the time between beats, HRV, blood oxygen, skin temperature, movement and sleep stages. Normally all of it goes through Oura's app and account. sleepywear reads the ring directly over Bluetooth instead, so the data lands on your iPhone first and goes nowhere you didn't choose.
+
+It's a sibling of [sleepypod](https://sleepypod.github.io/), local control for Eight Sleep Pods, and [seedypod](https://seedypod.github.io/), local control for Gardyn towers, and shares their design language: the palette, IBM Plex Mono eyebrows, grouped cards and Liquid Glass chrome. Its bundled sleep stage model comes from sleepypod, and models trained with sleepypod's tools can be imported.
+
+## Where it stands
+
+Working today, as of `7a0c003`:
+
+- Pairing a factory-reset ring, or using an existing key; the key kept in iCloud Keychain.
+- Syncing on open and on request, and optional background sync.
+- The Sleep, Heart, Activity and Ring tabs, with a detail screen for each nightly vital.
+- Estimated stages, breathing and blood oxygen for rings that leave that analysis to the phone.
+- Sleep stage models: rules, the bundled challenger, and imported sleepypod models, each scored against the ring.
+- iCloud backup and restore, the iCloud Drive files folder, and raw data export.
+- Sample data, for trying the app without a ring.
+
+Not yet: Apple Health export, UI tests, and an App Store or TestFlight release.
+
+## Licence and credits
+
+sleepywear's own source is licensed under the [GNU Affero General Public License v3.0](https://github.com/sleepywear/ios/blob/7a0c003378913cdf3271d701808a4a6bf43607af/LICENSE). The app is free; you can build it yourself from [the source](https://github.com/sleepywear/ios).
+
+**App Store exception.** The copyright holder, Jonathan Ng, may also distribute compiled builds through Apple's App Store and TestFlight under Apple's terms, which the Free Software Foundation considers incompatible with the AGPL. This is permitted because the copyright holder grants it; it doesn't change the licence of the source and doesn't extend to anyone else's App Store builds. Contributors agree to the same grant for their changes; see [CONTRIBUTING.md](https://github.com/sleepywear/ios/blob/7a0c003378913cdf3271d701808a4a6bf43607af/CONTRIBUTING.md).
+
+Third-party parts:
+
+- The ring's Bluetooth protocol, sync, event decoders and analysis come from **[open_oura](https://github.com/Th0rgal/open_oura)** and **[open_health](https://github.com/Th0rgal/open_health)** by Th0rgal, MIT licensed. sleepywear builds them from its forks, [sleepywear/open-oura](https://github.com/sleepywear/open-oura) and [sleepywear/open-health](https://github.com/sleepywear/open-health).
+- The bundled sleep stage model comes from sleepypod. It was trained on "Motion and heart rate from a wrist-worn wearable and labeled sleep from polysomnography" (Walch, 2019), PhysioNet, ODC-By 1.0, [doi:10.13026/hmhs-py35](https://doi.org/10.13026/hmhs-py35), after the method of [ojwalch/sleep_classifiers](https://github.com/ojwalch/sleep_classifiers) (MIT).
+- Fonts: **IBM Plex Mono**, © IBM Corp., SIL Open Font License 1.1.
+- The methods rest on the published studies listed on [Sources](/methods/sources/).
+
+## Not affiliated with Oura
+
+sleepywear is independent and is not affiliated with, endorsed by, or supported by Oura. Oura is a trademark of Oura Health Oy.
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `README.md`, `NOTICE.md`, `LICENSE`, `CONTRIBUTING.md`.
+</div>

@@ -1,0 +1,64 @@
+---
+title: 'Heart'
+description: 'The Heart tab: latest heart rate, each hour of the last 24, the last day of vitals, the raw pulse waveform, and nightly resting heart rate and HRV.'
+keywords:
+  ['heart rate', 'hrv', 'pulse waveform', 'ppg', 'resting heart rate', 'blood oxygen', 'spo2']
+---
+
+# Heart
+
+The Heart tab covers the last day, awake or asleep, and your nights as a trend.
+
+<div className="media-grid">
+  <PhoneFrame
+    src="/media/ios-heart"
+    alt="Heart tab: the latest heart rate with the last hour's range, and a bar for each hour of the last 24 from its lowest to highest reading"
+    caption="The latest reading and each hour of the last 24."
+  />
+  <PhoneFrame
+    src="/media/ios-heart-bottom"
+    alt="Further down: a pulse waveform burst with its beats drawn under the chart and a note on how to read it, then resting heart rate and HRV over 14 nights"
+    caption="Further down: the pulse waveform and nightly trends."
+  />
+</div>
+
+## Latest
+
+The most recent heart rate the ring sent, and when. If the ring sent readings in the last two hours, **Last hour** gives that hour's lowest and highest.
+
+## Heart rate · last 24 hours
+
+One bar per hour, spanning that hour's lowest to highest reading, with the day's overall low and high labelled. Hatched hours had no readings; hours before you paired the ring are marked **No data before pairing**. Tap an hour to read it.
+
+## Vitals · last 24 hours
+
+Heart rate, HRV and blood oxygen as lanes on one time axis, with movement, across the last day. Pinch to zoom and drag to read a value. HRV and blood oxygen only come in while you're still, mostly asleep, and blood oxygen also needs **Blood oxygen** switched on under [Ring › Measurements](/guide/ring/#measurements). Skin temperature is measured while you sleep, so it's on the [Sleep tab](/guide/sleep/).
+
+Daytime heart rate is the median of each five minutes of beats that passed the ring's own quality check, kept between 30 and 240 bpm.
+
+## Pulse waveform
+
+The ring can record its raw optical pulse signal in short bursts, mostly overnight while you're still. sleepywear reads each burst for what it shows, the shape of a single pulse:
+
+- **Every beat** in the burst is drawn from where it starts, scaled to the same height, in grey.
+- **Their average**, the shape of one pulse, is drawn over them in red.
+- **The whole burst** runs underneath, with a dot on each beat.
+
+The header gives the burst's heart rate, when it was recorded, how many beats it holds, and which burst it is; step to earlier or later bursts with the arrows. A burst where the ring probably moved is marked **Noisy burst** and its beats aren't overlaid.
+
+The signal is band-pass filtered at 0.5–15 Hz forward and backward so the beats keep their timing (Goda 2024), turned so the steeper slope rises, and timed from each burst's own records where it can be. A burst counts as noisy when its skewness is 0.5 or less (after Elgendi 2016; see [methods](/methods/#pulse-waveform)).
+
+The card is empty until you switch **Pulse waveform** on under [Ring › Measurements](/guide/ring/#measurements); bursts then show after the next sync.
+
+## Nightly trends
+
+**Resting heart rate** and **HRV** for the last 14 nights, each a point per night with gaps hatched. They start after your first night with the ring and become a trend line after three.
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `Sleepywear/Views/HeartScreen.swift`, `Sleepywear/Views/Charts/PulseWaveCard.swift`,
+  `Sleepywear/Views/MethodsView.swift`, `docs/evidence.md`.
+</div>

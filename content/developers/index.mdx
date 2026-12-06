@@ -1,0 +1,46 @@
+---
+title: 'Developers'
+description: 'How sleepywear is built: a SwiftUI app over a Rust ring core, and the files it exports.'
+keywords: ['developers', 'architecture', 'rust', 'uniffi', 'swiftui', 'open_oura', 'open_health']
+---
+
+import { Cards } from 'nextra/components'
+
+# Developers
+
+sleepywear is a SwiftUI app for iOS 26 and later. It doesn't implement the Oura ring's Bluetooth protocol itself: that comes from [open_oura](https://github.com/Th0rgal/open_oura) and [open_health](https://github.com/Th0rgal/open_health) by Th0rgal (MIT), which the sleepywear organisation builds from its forks, [sleepywear/open-oura](https://github.com/sleepywear/open-oura) and [sleepywear/open-health](https://github.com/sleepywear/open-health). A small Rust crate of sleepywear's own, `sleepywear-core`, adds what the app needs on top and is linked into the app as one static library through UniFFI.
+
+<Cards>
+  <Cards.Card title="Architecture" href="/developers/architecture/" arrow />
+  <Cards.Card title="Build from source" href="/developers/building/" arrow />
+  <Cards.Card title="Export file formats" href="/developers/export-formats/" arrow />
+</Cards>
+
+## Repositories
+
+| Repository                                                                            | What                                                                                | Licence  |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------- |
+| [sleepywear/ios](https://github.com/sleepywear/ios)                                   | The app, and `sleepywear-core` in `core/`                                           | AGPL-3.0 |
+| [sleepywear/open-oura](https://github.com/sleepywear/open-oura)                       | Fork of open_oura: BLE protocol, sync, event decoders, event store, analysis crates | MIT      |
+| [sleepywear/open-health](https://github.com/sleepywear/open-health)                   | Fork of open_health: `oura-core`, the UniFFI surface over those crates; summaries   | MIT      |
+| [sleepywear/sleepywear.github.io](https://github.com/sleepywear/sleepywear.github.io) | This site                                                                           | —        |
+
+The forks let fixes land in sleepywear's builds before they're sent upstream. `core/Cargo.toml` pins each to a revision.
+
+## Layout of the app repository
+
+- `core/`: `sleepywear-core`, the Rust crate. `cargo test` runs its tests.
+- `Sleepywear/Ring`: `RingLink` (the CoreBluetooth transport), `RingStore` (the pairing key and every ring operation), `RingKeychain`, `CloudBackup` and `ExportFolder`.
+- `Sleepywear/Data`: the summary models the screens draw, the activity and staging maths, stage models, sources and sample data.
+- `Sleepywear/Views`: onboarding, the four tabs, Settings, and the charts in `Views/Charts`.
+- `Sleepywear/Design`: the theme colours and shared components.
+- `scripts/build-core.sh`: builds the Rust core and its Swift bindings into `Vendor/`.
+- `docs/`: `evidence.md`, `stage-models.md` and the brand pack.
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `README.md`, `NOTICE.md`, `core/Cargo.toml`.
+</div>

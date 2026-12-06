@@ -1,0 +1,69 @@
+---
+title: 'Ring'
+description: "The Ring tab: sync, the ring's battery, the measurements it runs, what's stored on the iPhone, and the raw data browser."
+keywords:
+  ['ring', 'battery', 'measurements', 'sync now', 'raw data', 'export', 'sqlite', 'csv', 'events']
+---
+
+# Ring
+
+The Ring tab is about the ring itself and the data it has handed over. The gear at the top opens [Settings](/guide/settings/).
+
+<div className="media-grid">
+  <PhoneFrame
+    src="/media/ios-ring"
+    alt="Ring tab: Oura ring, sample data, no ring connected; when it last synced and a Sync now button; and the battery level with a chart"
+    caption="The ring, Sync now, and the battery."
+  />
+  <PhoneFrame
+    src="/media/ios-ring-bottom"
+    alt="Further down: Measurements on the ring with Turn all on and Check the ring buttons, and Stored on this iPhone with nights, readings, activity days, size, iCloud backup and Raw data"
+    caption="Further down: measurements, storage and raw data."
+  />
+</div>
+
+## The ring and sync
+
+The top card shows the ring and where it stands: connected and what it's doing, paired and when, or **Needs attention** after a failure. **Sync** says when the ring was last read, how long that sync took and how many readings it brought over, with a **Sync now** button. sleepywear also [syncs when you open it](/guide/pairing/#syncing), and you can pull down on any tab.
+
+## Battery
+
+The ring's battery as of the last sync, with its history over the last 24 hours. The level turns red at 20% and below.
+
+## Measurements
+
+What the ring measures in the background, with a switch for each:
+
+| Measurement            | What it does                                                                                                                       |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Daytime heart rate** | Heart rate through the day.                                                                                                        |
+| **Blood oxygen**       | SpO2 while you sleep.                                                                                                              |
+| **Step counting**      | Runs the ring's step detector.                                                                                                     |
+| **Workout heart rate** | Heart rate during workouts. Turning it on turns step counting on, because the ring needs the step detector to recognise a workout. |
+| **Pulse waveform**     | The raw pulse signal, recorded in short bursts; it feeds the [pulse waveform](/guide/heart/#pulse-waveform) card.                  |
+
+A ring paired with sleepywear starts with most of these off; sleepywear turns them all on after [pairing](/guide/pairing/). **Check the ring** asks the ring which are running, and **Turn all on** switches on every one it offers. A measurement the ring's firmware doesn't offer is listed under **Not on this ring**. Changes are sent to the ring over Bluetooth, so keep it close. The switches show the states the ring last reported, so they're only as fresh as the last time it was asked. A measurement that's off leaves its tiles and chart rows blank.
+
+## Stored on this iPhone
+
+How many nights, readings (events) and activity days are in the database on the iPhone, how much space it takes, and where the [iCloud backup](/guide/your-data/#icloud-backup) stands.
+
+## Raw data
+
+**Raw data** lists every event type the ring has sent, with how many of each and how many sleepywear could decode. Search by type, then open one to see its newest events: the tag, size and the ring's own timestamp, the decoded fields, and **Copy JSON**. Events that aren't decoded have only their raw bytes stored.
+
+Two exports sit at the top, each handed to the share sheet:
+
+- **Database**: the whole SQLite database, every event with its raw bytes and decoded JSON.
+- **CSVs**: research CSVs of the last 7 days: per-beat intervals and their quality, motion, raw SpO2 and skin temperature.
+
+In sample data there are no raw events to browse, since the sample is made up on the spot. [Export file formats](/developers/export-formats/) describes both exports and the files folder.
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `Sleepywear/Views/RingScreen.swift`, `Sleepywear/Views/RawDataView.swift`,
+  `core/src/lib.rs`.
+</div>

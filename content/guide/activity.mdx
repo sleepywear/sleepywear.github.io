@@ -1,0 +1,46 @@
+---
+title: 'Activity'
+description: "The Activity tab: estimated steps, active and total energy, distance, active minutes and intensity through the day, and the week's steps."
+keywords:
+  ['activity', 'steps', 'energy', 'calories', 'distance', 'active minutes', 'met', 'intensity']
+---
+
+# Activity
+
+The Activity tab shows one day at a time, today unless you pick another day in the week chart at the bottom.
+
+<PhoneFrame
+  src="/media/ios-activity"
+  alt="Activity tab: steps today marked Estimate, active and total energy, and intensity through the day with active minutes and distance"
+  caption="Steps, energy and intensity for today."
+/>
+
+## Steps
+
+The ring logs how hard you moved each minute, as METs (multiples of your resting energy use). sleepywear turns each minute's intensity into a walking cadence with the CADENCE-Adults regression, cadence = (MET + 6.6429) / 0.0954, capped at 150 steps a minute, and counts no steps under 2.5 METs (Tudor-Locke 2020). A day's total is rounded to the nearest 100. The steps card is badged **Estimate**: cycling and other exercise without steps can add some, and rings tend to count 1,000–4,000 more steps a day than a pedometer (Kristiansson 2023).
+
+Today's figure counts up to the last sync. Movement is counted from the moment the ring is paired and arrives with the next sync.
+
+## Energy
+
+- **Active energy**: each minute's METs above 1, scaled to your own resting rate rather than the standard 1 kcal per kg an hour, which overstates rest by about a fifth (Byrne 2005).
+- **Total energy**: resting energy from the Mifflin–St Jeor equation (Frankenfield 2005), counted only for the part of today that has passed, plus active energy.
+
+Both depend on your age, sex, height and weight. Until you enter them under [Settings › You](/guide/settings/#you), sleepywear assumes a 35-year-old who is 170 cm and 70 kg.
+
+## Intensity through the day
+
+A bar for each 15 minutes of the day; taller bars mean more intense movement. The card also gives **active minutes**, the minutes at 3 METs or more (Piercy 2018), and **distance**: steps times a step length of 43% of your height (Schantz 2022). Time after the last sync is marked as not synced yet.
+
+## Steps this week
+
+A bar per day, Monday to Sunday, with today outlined while it's still going. Tap a day to show it in the cards above.
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `Sleepywear/Views/ActivityScreen.swift`, `Sleepywear/Data/Activity.swift`,
+  `Sleepywear/Views/SettingsSheet.swift`, `docs/evidence.md`.
+</div>

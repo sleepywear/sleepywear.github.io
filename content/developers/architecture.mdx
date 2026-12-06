@@ -1,0 +1,103 @@
+---
+title: 'Architecture'
+description: 'A SwiftUI app that moves Bluetooth bytes, a Rust core that speaks the ring protocol, and a SQLite database every screen is computed from.'
+keywords:
+  [
+    'architecture',
+    'uniffi',
+    'corebluetooth',
+    'rust',
+    'sqlite',
+    'ringlink',
+    'ringstore',
+    'oura-core',
+  ]
+---
+
+# Architecture
+
+sleepywear splits along one line: Swift moves bytes and draws screens, Rust speaks the ring's protocol and owns the database.
+
+<div className="docs-diagram">
+
+```mermaid
+flowchart TB
+  accTitle: The SwiftUI app reaches the ring through a Rust core over UniFFI
+  accDescr: SwiftUI views read summaries from RingStore. RingStore runs ring operations through UniFFI sessions in the Rust static library, which holds sleepywear-core and oura-core from the open-health and open-oura forks. RingLink relays Bluetooth frames between the ring and those sessions. The Rust core writes every synced event to a SQLite database on the iPhone, which RingStore reads back as summaries and copies to iCloud.
+  Ring((Oura ring))
+  subgraph app [SwiftUI app]
+    Views[Views: Sleep, Heart, Activity, Ring, Settings]
+    Store[RingStore]
+    Link[RingLink · CoreBluetooth]
+    Cloud[CloudBackup · ExportFolder]
+  end
+  subgraph rust [RingCore static library · Rust, via UniFFI]
+    SW[sleepywear-core: measurements, staging inputs]
+    OC[oura-core: pair, sync, summaries, exports]
+    Crates[open-oura crates: protocol, decoders, store, analysis]
+  end
+  DB[(sleepywear.db · SQLite)]
+  Keychain[iCloud Keychain: pairing key]
+  ICloud[Your iCloud: backup, iCloud Drive folder]
+  Views --> Store
+  Store --> SW
+  Store --> OC
+  Ring <-->|BLE frames| Link
+  Link <-->|pushFrame / write| OC
+  Link <-->|pushFrame / write| SW
+  OC --> Crates
+  SW --> Crates
+  OC --> DB
+  Store --> Keychain
+  Store --> Cloud --> ICloud
+  DB --> Store
+```
+
+</div>
+
+## Swift moves bytes
+
+`RingLink` is one Bluetooth connection: scan (or connect straight to the ring this iPhone already knows), connect, subscribe to every notify characteristic, then relay frames. It doesn't parse anything. Outbound frames arrive from Rust through a writer callback; inbound notifications go back with `pushFrame`. A link is single-use, one per operation.
+
+`RingStore` owns the pairing key and runs every operation, one at a time: pair, sync, read or set measurements, factory reset. Each opens a link, hands it to a Rust session, and always disconnects afterwards. Looking for the ring can be cancelled; once connected, an operation runs to the end so the ring is never left half-written.
+
+## Rust speaks the ring
+
+The app links one static library, `Vendor/RingCore.xcframework`, built from `sleepywear-core`. That crate re-exports the UniFFI surface of `oura-core` (from sleepywear's open-health fork), so Swift sees both through two generated modules, `OuraCore` and `SleepywearCore`.
+
+From `oura-core`, the app uses:
+
+| Call                                            | What for                                                                                          |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `RingSession.pair`, `.sync`, `.factoryReset`    | Pairing, syncing events into the database with progress callbacks, and wiping the ring.           |
+| `summaryJson`, `quickSummaryJson`, `eventsJson` | Nights, vitals, activity and device state for the screens; counts and events for the raw browser. |
+| `exportDatabase`                                | A self-contained copy of the database (SQLite page backup) for the files folder and share sheet.  |
+| `backupDatabase`                                | A `VACUUM INTO` snapshot for the iCloud backup, safe while the live database is in WAL mode.      |
+| `researchExport`                                | The research CSVs, as a ZIP, the same bytes as open_health's web dashboard and CLI.               |
+| `coreVersion`                                   | The version shown in Settings.                                                                    |
+
+`sleepywear-core` adds two things `oura-core` doesn't have:
+
+- **Measurement control** (`MeasurementSession`: `read`, `set`, `enableAll`). A ring paired outside the vendor's app starts with most background measurements off, and `oura-core` has no way to switch them on. Turning on workout heart rate also turns on step counting, which the ring needs to recognise a workout. A measurement the ring refuses is reported as unavailable rather than failing the rest.
+- **Staging inputs** (`nightStagingInputsJson`). For each night: open_health's rules stages (`oura_summary::stage_nights_from_signals`), and 5-minute epochs with the beats' mean and spread, motion, the ring's RMSSD and breathing values, the median `spo2_event` percentage, and a breathing rate read from the heartbeat for rings that don't estimate breathing. See [Sleep stage models](/methods/stage-models/).
+
+## One database, everything computed from it
+
+A sync appends events to `sleepywear.db` (SQLite, WAL mode) in Application Support. After every sync, `RingStore` reloads the summaries off the main actor, and the Swift side fills gaps and recounts some figures with the methods on [Methods and evidence](/methods/): activity minute by minute, estimated stages, breathing and SpO2 for rings that leave them to the phone. Then, if they're on, it uploads the iCloud backup and rewrites the files folder.
+
+The pairing key is never in the database. It lives in the keychain as a synchronisable generic password (`kSecAttrSynchronizable`), so it reaches the person's other devices through end-to-end encrypted iCloud Keychain, with the ring's serial stored beside it.
+
+## Sample data
+
+`DemoData` builds a `RingData` in memory, with the same shape the database produces, so every screen draws it without a ring. Nothing is written: no database, no backup, no files folder. `-demo` on the command line turns it on, and `-tab`, `-night N` and (in debug builds) `-scrollBottom YES` set the opening screen, for screenshots.
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `Sleepywear/Ring/RingLink.swift`, `Sleepywear/Ring/RingStore.swift`,
+  `Sleepywear/Ring/Keychain.swift`, `Sleepywear/Ring/CloudBackup.swift`,
+  `Sleepywear/Data/DemoData.swift`, `core/src/lib.rs`, `core/src/staging.rs`, `project.yml`;
+  open-health at `8f616ec`: `crates/oura-core/src/lib.rs`.
+</div>

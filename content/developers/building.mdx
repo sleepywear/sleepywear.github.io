@@ -1,0 +1,75 @@
+---
+title: 'Build from source'
+description: 'Build the Rust ring core and the iOS app with xcodegen, rustup and Xcode, and run it in the simulator with sample data.'
+keywords:
+  ['build', 'xcode', 'xcodegen', 'rustup', 'cargo', 'uniffi', 'xcframework', 'simulator', 'signing']
+---
+
+# Build from source
+
+## Requirements
+
+- macOS with Xcode 26 or later; the app targets iOS 26.
+- [Homebrew](https://brew.sh) for `xcodegen` and `rustup`.
+- Network access the first time: cargo fetches the ring core crates from sleepywear's [open-oura](https://github.com/sleepywear/open-oura) and [open-health](https://github.com/sleepywear/open-health) forks at the revisions pinned in `core/Cargo.toml`. No sibling checkout is needed.
+
+## Steps
+
+```sh
+brew install xcodegen rustup
+git clone https://github.com/sleepywear/ios.git
+cd ios
+scripts/build-core.sh
+xcodegen generate
+open Sleepywear.xcodeproj
+```
+
+`Vendor/` and the generated `Sleepywear.xcodeproj` are not committed, so run both scripts after cloning, and again whenever `core/` or `project.yml` changes.
+
+### What `build-core.sh` does
+
+1. Puts Homebrew's keg-only `rustup` ahead of Homebrew's `rust` on the `PATH`, and adds the `aarch64-apple-ios` and `aarch64-apple-ios-sim` targets if they're missing.
+2. Builds `core/` for the Mac and runs UniFFI's bindgen in library mode over it, writing one Swift file per crate to `Vendor/Generated/` (`oura_core.swift`, `sleepywear_core.swift`) and their C headers, with one module map, to `Vendor/headers/`.
+3. Builds the release static library `libsleepywear_core.a` for device and simulator, with LTO and symbols stripped.
+4. Wraps both in `Vendor/RingCore.xcframework`.
+
+`project.yml` then links the xcframework into the app (link only, not embed) and builds each generated Swift file as its own static library target, `OuraCore` and `SleepywearCore`, because the two declare the same helper types. Those stay in Swift 5 mode; the app itself builds with Swift 6 and complete strict concurrency.
+
+### Command line
+
+```sh
+xcodebuild -project Sleepywear.xcodeproj -scheme Sleepywear \
+  -destination 'id=<simulator or device id>' build
+```
+
+The app's CI builds the same way, on pull requests and pushes to `dev`, for `generic/platform=iOS` with `CODE_SIGNING_ALLOWED=NO`, and runs `cargo test --locked` in `core/`.
+
+## Signing
+
+The project uses automatic signing, with the maintainer's team, the bundle ID `com.jonathanng.sleepywear`, and the iCloud container `iCloud.com.jonathanng.sleepywear` (CloudKit for the backup, iCloud Drive for the files folder). To run it on your own device under your own team, change `DEVELOPMENT_TEAM` and the bundle ID in `project.yml`; the iCloud container name is also set in `Sleepywear/Ring/CloudBackup.swift` (`CloudBackup.containerID`) and in the entitlements in `project.yml`. Bluetooth, the core of the app, needs a real device: the simulator has no Bluetooth to reach a ring.
+
+## Run with sample data
+
+In the simulator, or on a device without a ring, launch with `-demo` to start in sample data. Add `-tab sleep|heart|activity|ring` to open a tab, `-night N` to open N nights back on the Sleep tab, and, in debug builds, `-scrollBottom YES` to open scrolled to the bottom. The screenshots on this site were captured that way:
+
+```sh
+xcrun simctl launch <simulator id> com.jonathanng.sleepywear -tab sleep -night 2 -demo YES
+xcrun simctl io <simulator id> screenshot sleep.png
+```
+
+## Tests
+
+`cargo test` in `core/` runs the Rust crate's tests, including the staging inputs. The app doesn't have UI tests yet.
+
+## Contributing
+
+Branch from `dev` and open pull requests against `dev`; `main` is release-only, and merging `dev` into it tags a version from conventional commit messages (`feat:`, `fix:`, `chore:`). Sign off each commit (`git commit -s`). CI runs `cargo test` and the unsigned iOS build, and both must pass. Ring protocol and decoder fixes belong in [open-oura](https://github.com/sleepywear/open-oura) or [open-health](https://github.com/sleepywear/open-health); bump the pinned revision in `core/Cargo.toml` once they land. [CONTRIBUTING.md](https://github.com/sleepywear/ios/blob/7a0c003378913cdf3271d701808a4a6bf43607af/CONTRIBUTING.md) has the licensing terms for contributions.
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `README.md`, `scripts/build-core.sh`, `project.yml`, `core/Cargo.toml`,
+  `.github/workflows/ci.yml`, `CONTRIBUTING.md`, `Sleepywear/Ring/CloudBackup.swift`.
+</div>

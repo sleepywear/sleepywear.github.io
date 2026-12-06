@@ -1,0 +1,110 @@
+---
+title: 'Sleep'
+description: "The Sleep tab: each night's time asleep, stages, vitals and movement; estimated stages for nights the ring didn't stage; and a week or month of nights."
+keywords:
+  [
+    'sleep',
+    'stages',
+    'hypnogram',
+    'resting heart rate',
+    'hrv',
+    'breathing',
+    'blood oxygen',
+    'spo2',
+    'skin temperature',
+    'efficiency',
+    'movement',
+    'restless',
+  ]
+---
+
+# Sleep
+
+The Sleep tab opens on last night. **Night**, **Week** and **Month** switch between one night and a run of them. Step through nights with the arrows on either side of the date, or tap the date to pick one.
+
+<div className="media-grid">
+  <PhoneFrame
+    src="/media/ios-sleep"
+    alt="Sleep tab on one night: time asleep, time in bed with bedtime and wake time, the sleep score, and the stages in four lanes"
+    caption="A night: time asleep, the score, and the ring's stages."
+  />
+  <PhoneFrame
+    src="/media/ios-sleep-bottom"
+    alt="Further down the night: vitals lanes for blood oxygen, breathing and temperature, a movement chart with restless stretches, and Estimates vs the ring with each stager's agreement and kappa"
+    caption="Further down: vitals, movement, and how estimates compare with the ring."
+  />
+</div>
+
+## One night
+
+### Summary and stages
+
+The top card has the night's **time asleep**, **time in bed** with when you went to bed and got up, and the ring's **sleep score** when it made one.
+
+Below it, the ring's **stages** in four lanes, top to bottom: awake, REM, light and deep, in the 30-second steps the ring scores them in. Pinch to zoom into part of the night. On nights the ring staged, these are the ring's own stages, shown as they are.
+
+### Nights the ring didn't stage
+
+Some rings leave sleep staging to the phone, and any ring can stop staging when its battery runs low. For those nights the stage card says **Not recorded**, the rest of the night's data is still shown, and sleepywear estimates the stages instead:
+
+- **Rules**: open_health's signal staging over the ring's heart rate, HRV and movement, in 30-second steps.
+- **A model**: the bundled challenger, or a model you imported in [Settings](/guide/settings/#sleep-stage-models), over 5-minute epochs.
+
+A switch above the **Estimated stages** chart picks which one you see, and the chart is badged **RULES · ESTIMATE** or **MODEL · ESTIMATE**. Time asleep and efficiency on such a night are marked as estimated. Estimated stages are never counted in a night's totals or score. [Sleep stage models](/methods/stage-models/) explains how each works and how good they are.
+
+<PhoneFrame
+  src="/media/ios-sleep-estimated"
+  alt="A night the ring didn't stage: time in bed, time asleep marked estimated, a Rules and Challenger switch, and Estimated stages badged Model · Estimate"
+  caption="A night the ring didn't stage, estimated by the bundled challenger model."
+/>
+
+### Vitals
+
+Six tiles sum up the night:
+
+| Tile             | What it is                                                                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Resting HR**   | The lowest ten minutes in a row of the night: two back-to-back five-minute averages.                                                             |
+| **HRV**          | RMSSD, the night average of the ring's five-minute values, in milliseconds.                                                                      |
+| **Breathing**    | Breaths per minute, the median over the stretches the ring scored as sleep. Marked **from heartbeat** when sleepywear worked it out (see below). |
+| **Blood oxygen** | The median reading, with the share of readings under 90%.                                                                                        |
+| **Skin temp**    | The ring's sleeping finger temperature, against the median of your last 30 nights once there are 14.                                             |
+| **Efficiency**   | The share of time in bed spent asleep. It needs stages; on a night the ring didn't stage, it comes from the estimate and says so.                |
+
+Tap any tile except efficiency for its detail screen: that night's figure with its lowest and highest readings and when they came, how many readings arrived and how many are missing, every reading through the night with the stages beneath on the same time axis, the last 14 nights, how the figure is worked out, how accurate it is, and the published sources. The [methods](/methods/) page collects the same explanations.
+
+**Vitals through the night** draws heart rate, HRV, blood oxygen, breathing and skin temperature as lanes on one time axis. Each lane prints its range, a band marks the middle 50% of the night's readings, and hatching marks stretches with no data from the ring. A lane with one reading or none is left out, and the note under the chart says which. Pinch to zoom, and drag to read a value.
+
+### Rings that leave analysis to the phone
+
+Some rings don't stage sleep or estimate breathing themselves, and send blood oxygen as percentages (`spo2_event`) rather than the red-to-infrared ratios other rings send. sleepywear fills those in from the raw signals:
+
+- **Stages**: estimated as above.
+- **Breathing**: your heart speeds up a little as you breathe in and slows as you breathe out (respiratory sinus arrhythmia), so the strongest rhythm between 6 and 30 a minute in the time between heartbeats is the breathing rate (Schäfer & Kratky 2008). It's worked out for each 5-minute epoch, and the night's figure is shown once at least 30 minutes of the night gave a clear rhythm. The breathing lane through the night always comes from these epochs, or from the ring's own estimates where it made any.
+- **Blood oxygen**: the median of each epoch's percentage readings, when the ring's summary has no oxygen figures for the night.
+
+### Movement
+
+The **Movement** chart shows seconds of motion through the night and counts **restless stretches**: two or more 30-second windows in a row with at least 5 seconds of movement. That threshold is sleepywear's own; actigraphy has no standard one.
+
+### Estimates vs the ring
+
+On nights the ring did stage, **Estimates vs the ring** shows how often the rules and each stage model pick the same stage as the ring (the share of epochs), and Cohen's κ, which discounts agreement by chance: 0 is chance, 1 is perfect. For scale, the ring against a sleep lab is about 0.65 (Robbins 2024). [Settings](/guide/settings/#sleep-stage-models) totals this over every staged night.
+
+## Week and month
+
+**Week** and **Month** show the last 7 or 30 nights:
+
+- **Time asleep** each night, and the average over the nights recorded. Nights without stages count their time in bed. A dashed line marks 7 hours, the least adults should regularly sleep (Watson 2015), and hatching marks nights with nothing recorded.
+- **Resting HR**, **HRV** and **Breathing**, nightly, each with its highest and lowest nights labelled.
+
+---
+
+<div className="source-note">
+  Sources:
+  [sleepywear/ios](https://github.com/sleepywear/ios/tree/7a0c003378913cdf3271d701808a4a6bf43607af)
+  at `7a0c003`: `Sleepywear/Views/SleepScreen.swift`, `Sleepywear/Views/Charts/HypnogramCard.swift`,
+  `Sleepywear/Views/Charts/EstimatedStagesCard.swift`,
+  `Sleepywear/Views/Charts/VitalLanesCard.swift`, `Sleepywear/Data/Staging.swift`,
+  `core/src/staging.rs`, `docs/stage-models.md`.
+</div>
