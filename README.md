@@ -1,6 +1,27 @@
 # sleepywear product and documentation site
 
+<p align="center">
+  <a href="https://github.com/sleepywear/sleepywear.github.io/actions/workflows/ci.yml"><img src="https://github.com/sleepywear/sleepywear.github.io/actions/workflows/ci.yml/badge.svg?branch=main" alt="Site build and browser tests" /></a>
+  <a href="https://github.com/sleepywear/sleepywear.github.io/actions/workflows/pages.yml"><img src="https://github.com/sleepywear/sleepywear.github.io/actions/workflows/pages.yml/badge.svg?branch=main" alt="GitHub Pages deployment" /></a>
+  <a href="https://sleepywear.vercel.app"><img src="https://img.shields.io/badge/docs-sleepywear.vercel.app-blue" alt="sleepywear guides" /></a>
+</p>
+
 Nextra + Next.js static export for [sleepywear](https://github.com/sleepywear), the iPhone app that reads an Oura ring over Bluetooth with no account and no server. Served at https://sleepywear.vercel.app and https://sleepywear.github.io/. Modeled on [seedypod.github.io](https://github.com/seedypod/seedypod.github.io) and [sleepypod.github.io](https://github.com/sleepypod/sleepypod.github.io).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/media/ios-welcome-dark.png" />
+    <img src="public/media/ios-welcome-light.png" width="29%" alt="sleepywear Welcome tab with sample data" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/media/ios-sleep-dark.png" />
+    <img src="public/media/ios-sleep-light.png" width="29%" alt="sleepywear Sleep tab with sample data" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/media/ios-activity-dark.png" />
+    <img src="public/media/ios-activity-light.png" width="29%" alt="sleepywear Activity tab with sample data" />
+  </picture>
+</p>
 
 ## Develop
 
